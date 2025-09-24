@@ -1,0 +1,35 @@
+control_names = {
+    0: "NUL", 1: "SOH", 2: "STX", 3: "ETX", 4: "EOT", 5: "ENQ", 6: "ACK", 7: "BEL",
+    8: "BS", 9: "HT (TAB)", 10: "LF (NL)", 11: "VT", 12: "FF", 13: "CR", 14: "SO", 15: "SI",
+    16: "DLE", 17: "DC1", 18: "DC2", 19: "DC3", 20: "DC4", 21: "NAK", 22: "SYN", 23: "ETB",
+    24: "CAN", 25: "EM", 26: "SUB", 27: "ESC", 28: "FS", 29: "GS", 30: "RS", 31: "US",
+    127: "DEL"
+}
+
+def char_display(code):
+    ch = chr(code)
+    if code in control_names:
+        return ""
+    if ch == ' ':
+        return "<space>"
+    if not ch.isprintable():
+        return repr(ch)
+    return ch
+
+def name_display(code):
+    return control_names.get(code, "")
+
+def print_ascii_table(start=0, end=127):
+    print(f"{'Dec':>3}  {'Hex':>4}  {'Oct':>3}  {'Bin':>8}  {'Char':^8}  {'Name':<10}")
+    print("-" * 42)
+    for code in range(start, end + 1):
+        dec = f"{code:3d}"
+        he = f"0x{code:02X}"
+        oc = f"{code:03o}"
+        bi = format(code, '08b')
+        ch = char_display(code)
+        name = name_display(code)
+        print(f"{dec}  {he:>5}  {oc:>3}  {bi}  {ch:^8}  {name:<10}")
+
+if __name__ == "__main__":
+    print_ascii_table(0, 127)

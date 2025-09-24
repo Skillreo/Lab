@@ -1,0 +1,31 @@
+# Примітка: Бригада 3 — Столяренко, Гайдамака
+text = "Столяренко Іван"
+
+def convert_string(s):
+    print(f"{'Char':^8}  {'Dec':^6}  {'Bin':^16}  {'Oct':^6}  {'Hex':^6}")
+    print("-" * 50)
+    for ch in s:
+        code = ord(ch)
+        dec = code
+        bi = format(code, "016b")
+        oc = format(code, "o")
+        he = format(code, "X")
+        print(f"{ch:^8}  {dec:^6}  {bi:^16}  {oc:^6}  {he:^6}")
+
+if __name__ == "__main__":
+    convert_string(text)
+text = "Гайдамака Денис"
+
+def convert_string(s):
+    print(f"{'Char':^8}  {'Dec':^6}  {'Bin':^16}  {'Oct':^6}  {'Hex':^6}")
+    print("-" * 50)
+    for ch in s:
+        code = ord(ch)
+        dec = code
+        bi = format(code, "016b")
+        oc = format(code, "o")
+        he = format(code, "X")
+        print(f"{ch:^8}  {dec:^6}  {bi:^16}  {oc:^6}  {he:^6}")
+
+if __name__ == "__main__":
+    convert_string(text)
